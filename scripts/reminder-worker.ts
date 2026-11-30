@@ -21,7 +21,7 @@ import { budgetStatus } from '../src/lib/finance/compute';
 import { isOpen, isOverdue, isToday } from '../src/lib/planning/tasks';
 
 const env = process.env;
-const PB_URL = env.PB_INTERNAL_URL || env.PUBLIC_PB_URL || 'http://127.0.0.1:8090';
+const PB_URL = env.PB_INTERNAL_URL || env.PUBLIC_PB_URL || env.PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090';
 const TOLERANCE_MS = 10 * 60 * 1000; // rattrape un arrêt de quelques minutes
 const once = process.argv.includes('--once');
 

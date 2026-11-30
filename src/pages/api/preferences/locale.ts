@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { LOCALE_COOKIE, isLocale } from '@/i18n';
 import { secureCookies } from '@/lib/pocketbase/server';
+import { forgetSettings } from '@/lib/server/session-cache';
 
 /** Langue : enregistrée dans `user_settings` et dans un cookie (utile avant connexion). */
 export const POST: APIRoute = async ({ request, cookies, redirect, locals, url }) => {
@@ -18,5 +19,6 @@ export const POST: APIRoute = async ({ request, cookies, redirect, locals, url }
   if (locals.settings && locals.settings.locale !== locale) {
     await locals.pb.collection('user_settings').update(locals.settings.id, { locale }).catch(() => undefined);
   }
+  if (locals.user) forgetSettings(locals.user.id);
   return redirect('/parametres', 303);
 };

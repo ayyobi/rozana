@@ -2,6 +2,8 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_PB_URL?: string;
+  /** Alias accepté de PUBLIC_PB_URL. */
+  readonly PUBLIC_POCKETBASE_URL?: string;
   readonly PB_INTERNAL_URL?: string;
   readonly PUBLIC_DEFAULT_TIMEZONE?: string;
   readonly PUBLIC_VAPID_PUBLIC_KEY?: string;

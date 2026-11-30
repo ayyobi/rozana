@@ -22,7 +22,11 @@ export default function SettingsApp({ locale, settings, email }: { locale: Local
   async function save(patch: Partial<UserSettings>, reload = false) {
     const next = { ...s, ...patch };
     setS(next);
-    const ok = await run(() => updateRecord('user_settings', s.id, patch), 'settings.saved');
+    const ok = await run(async () => {
+      const r = await updateRecord('user_settings', s.id, patch);
+      await fetch('/api/settings/refresh', { method: 'POST' }).catch(() => undefined);
+      return r;
+    }, 'settings.saved');
     if (ok && reload) {
       if (patch.locale) {
         const f = new FormData();

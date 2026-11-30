@@ -3,6 +3,7 @@ import { createServerPb, secureCookies, writeAuthCookie } from '@/lib/pocketbase
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from '@/i18n';
 import { ensureUserSetup } from '@/lib/setup/seed';
 import { DEFAULT_TIMEZONE } from '@/lib/utils/dates';
+import { forgetToken, getCachedSettings, getVerifiedToken, rememberSettings, rememberToken, tokenSecondsLeft } from '@/lib/server/session-cache';
 
 /** Routes accessibles sans session. Tout le reste est privé. */
 const PUBLIC_PATHS = ['/connexion', '/inscription', '/api/auth/login', '/api/auth/register', '/hors-ligne', '/manifest.webmanifest', '/sw.js', '/favicon.ico'];
@@ -15,7 +16,7 @@ function isPublic(pathname: string): boolean {
 export const onRequest = defineMiddleware(async (context, next) => {
   const { request, cookies, url, locals, redirect } = context;
 
-  // Langue : cookie en attendant la synchronisation avec user_settings (phase 2).
+  // Langue : cookie avant connexion, puis user_settings.
   const cookieLocale = cookies.get(LOCALE_COOKIE)?.value;
   locals.locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
 
@@ -24,14 +25,25 @@ export const onRequest = defineMiddleware(async (context, next) => {
   locals.user = null;
 
   let sessionExpired = false;
+  let tokenChanged = false;
   if (pb.authStore.isValid) {
-    try {
-      // Vérification côté serveur : le jeton est revalidé auprès de PocketBase.
-      await pb.collection('users').authRefresh();
-      locals.user = pb.authStore.record;
-    } catch {
-      pb.authStore.clear();
-      sessionExpired = true;
+    const initialToken = pb.authStore.token;
+    const cached = getVerifiedToken(initialToken);
+    // Jeton déjà vérifié il y a moins de 60 s et encore valable plus d'un jour : pas d'appel réseau.
+    if (cached && tokenSecondsLeft(initialToken) > 86_400) {
+      locals.user = cached;
+    } else {
+      try {
+        // Vérification côté serveur : le jeton est revalidé auprès de PocketBase (et renouvelé).
+        await pb.collection('users').authRefresh();
+        locals.user = pb.authStore.record;
+        if (locals.user) rememberToken(pb.authStore.token, locals.user);
+        tokenChanged = pb.authStore.token !== initialToken;
+      } catch {
+        forgetToken(initialToken);
+        pb.authStore.clear();
+        sessionExpired = true;
+      }
     }
   } else if (cookies.has('pb_auth')) {
     sessionExpired = true;
@@ -42,7 +54,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   locals.timezone = DEFAULT_TIMEZONE;
   if (locals.user) {
     try {
-      locals.settings = await ensureUserSetup(pb, locals.user.id, locals.locale, DEFAULT_TIMEZONE);
+      locals.settings = getCachedSettings(locals.user.id) ?? (await ensureUserSetup(pb, locals.user.id, locals.locale, DEFAULT_TIMEZONE));
+      rememberSettings(locals.settings);
       locals.locale = locals.settings.locale;
       locals.timezone = locals.settings.timezone || DEFAULT_TIMEZONE;
     } catch (err) {
@@ -67,8 +80,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const response = await next();
 
-  // Rafraîchit le cookie (nouveau jeton) sur les pages privées.
-  if (locals.user) writeAuthCookie(pb, cookies, secureCookies(url));
+  // Rafraîchit le cookie seulement quand le jeton a été renouvelé.
+  if (locals.user && tokenChanged) writeAuthCookie(pb, cookies, secureCookies(url));
 
   // En-têtes de sécurité de base. La CSP complète est réglée au déploiement (voir docs).
   response.headers.set('X-Content-Type-Options', 'nosniff');
