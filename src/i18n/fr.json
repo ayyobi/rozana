@@ -658,7 +658,16 @@
       "total": "Total",
       "empty": "Aucun budget pour ce mois.",
       "saveAll": "Enregistrer les budgets",
-      "suggested": "suggéré"
+      "suggested": "suggéré",
+      "paid": "Payé",
+      "overShort": "Dépassé",
+      "markPaid": "Marquer comme payé",
+      "markRestPaid": "Payer le reste ({amount})",
+      "addExpense": "Dépense partielle",
+      "paidDone": "Dépense enregistrée, budget marqué payé",
+      "leftShort": "reste {amount}",
+      "inForm": "Budget de cette catégorie : {spent} dépensés sur {budget} — reste {left}.",
+      "useRest": "Utiliser le reste du budget ({amount})"
     },
     "recurring": {
       "title": "Récurrences",
@@ -755,6 +764,20 @@
       "adviceSave": "Tu as dépensé moins que tes revenus : pense à mettre {amount} de côté.",
       "adviceNoData": "Pas encore assez de données pour des conseils fiables.",
       "prevPeriod": "Période précédente"
+    },
+    "plan": {
+      "title": "Mon mois",
+      "planned": "Ce que j’ai prévu",
+      "real": "Ce qui s’est vraiment passé",
+      "income": "Revenus du mois",
+      "budgets": "Budgets prévus",
+      "afterBudgets": "Reste après budgets",
+      "afterBudgetsHint": "L’argent qui n’est encore attribué à aucun budget.",
+      "noBudgetHint": "Définis tes budgets dans l’onglet « Budgets » pour voir ce qu’il te reste.",
+      "spent": "Dépenses réelles",
+      "leftNow": "Reste aujourd’hui",
+      "spentOfBudget": "{spent} dépensés sur {budget} prévus",
+      "recordHint": "Les budgets ne sont pas des dépenses : enregistre tes achats avec « Nouvelle dépense »."
     }
   },
   "stats": {
@@ -838,5 +861,16 @@
     "toConfirm": "{n} échéance(s) passée(s) à confirmer",
     "due": "{label} · {date} · {amount}",
     "transfer": "Transfert prévu à {name} · {date}"
+  },
+  "install": {
+    "title": "Installer Rozana sur ton écran d’accueil",
+    "why": "Facultatif : Rozana s’ouvrira comme une application, en plein écran. Nécessaire sur iPhone pour recevoir les notifications.",
+    "button": "Installer",
+    "noThanks": "Non merci",
+    "close": "Fermer",
+    "already": "Rozana est installée sur cet appareil.",
+    "ios1": "Dans Safari, touche le bouton Partager.",
+    "ios2": "Choisis « Sur l’écran d’accueil », puis « Ajouter ».",
+    "manual": "Dans le menu de ton navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil » (si ton navigateur le propose)."
   }
 }

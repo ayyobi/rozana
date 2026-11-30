@@ -143,6 +143,14 @@
 @utility pt-safe {
   padding-top: max(env(safe-area-inset-top), 0px);
 }
+/* Défilement horizontal au doigt, sans barre visible (onglets sur mobile). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
 @utility card {
   background: var(--color-surface);
   border: 1px solid rgb(226 216 203 / 0.9);

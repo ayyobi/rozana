@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import { dirOf, useTranslations } from '@/i18n';
+import { publicPbUrl } from '@/lib/pocketbase/server';
 
 interface Props {
   title?: string;
@@ -20,6 +21,8 @@ const fullTitle = title ? `${title} · Rozana` : `Rozana — ${t('app.tagline')}
     <meta name="theme-color" content="#EEE7DD" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="noindex, nofollow" />
+    <!-- Adresse publique de PocketBase, fournie par le serveur à chaque page (pas figée au build). -->
+    <meta name="rozana-pb-url" content={publicPbUrl()} />
     <!-- iOS : application installée sur l'écran d'accueil -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -29,6 +32,15 @@ const fullTitle = title ? `${title} · Rozana` : `Rozana — ${t('app.tagline')}
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>{fullTitle}</title>
+    <script is:inline>
+      // Garde l'événement d'installation du navigateur (il arrive avant React) ;
+      // il n'est utilisé que si l'utilisatrice clique sur « Installer ».
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__rozanaInstallPrompt = e;
+        window.dispatchEvent(new Event('rozana:installable'));
+      });
+    </script>
   </head>
   <body class="text-ink antialiased">
     <slot />

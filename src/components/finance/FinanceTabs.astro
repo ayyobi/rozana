@@ -14,8 +14,8 @@ const tabs = [
 ];
 ---
 
-<nav class="-mx-4 mb-5 overflow-x-auto px-4 pb-1" aria-label={getDictionary(Astro.locals.locale).nav.finances}>
-  <ul class="flex w-max gap-2">
+<nav class="no-scrollbar -mx-4 mb-5 overflow-x-auto px-4 pb-1 md:mx-0 md:overflow-visible md:px-0" aria-label={getDictionary(Astro.locals.locale).nav.finances}>
+  <ul class="flex w-max gap-2 md:w-auto md:flex-wrap">
     {
       tabs.map((tab) => (
         <li>

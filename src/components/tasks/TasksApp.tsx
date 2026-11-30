@@ -110,7 +110,7 @@ export default function TasksApp({ locale, today, initialTab = 'today' }: { loca
         }
       />
 
-      <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-1">
+      <div className="no-scrollbar -mx-4 mb-4 overflow-x-auto px-4 pb-1 md:mx-0 md:overflow-visible md:px-0">
         <Segmented label={t('tasks.title')} value={tab} onChange={setTab} options={tabs} />
       </div>
 

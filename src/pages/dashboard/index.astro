@@ -2,6 +2,7 @@
 import AppLayout from '@/layouts/AppLayout.astro';
 import DashboardHeader from '@/components/dashboard/DashboardHeader.astro';
 import Dashboard from '@/components/dashboard/Dashboard';
+import InstallHint from '@/components/layout/InstallApp';
 import { useTranslations } from '@/i18n';
 import { nowIn } from '@/lib/utils/dates';
 import { todayIn } from '@/lib/utils/day';
@@ -16,5 +17,6 @@ const currency = Astro.locals.settings?.currency ?? 'EUR';
 
 <AppLayout title={t('nav.dashboard')}>
   <DashboardHeader now={now} timeZone={timeZone} />
+  <InstallHint client:idle locale={locale} />
   <Dashboard client:load locale={locale} todayIso={today} timeZone={timeZone} currency={currency} />
 </AppLayout>

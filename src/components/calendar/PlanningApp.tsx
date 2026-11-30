@@ -372,7 +372,7 @@ function TimeGrid({ days, onSlot, ...p }: ViewProps & { days: DayStr[]; onSlot: 
   const single = days.length === 1;
   return (
     <Card className="overflow-hidden p-0">
-      <div className="overflow-x-auto">
+      <div className="no-scrollbar overflow-x-auto">
         <div className={cn(single ? 'min-w-0' : 'min-w-[720px]')}>
           {/* En-têtes + journée entière */}
           <div className="grid border-b border-line/70" style={{ gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(0,1fr))` }}>

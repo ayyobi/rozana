@@ -1,9 +1,10 @@
 import { useMemo, useState, type ReactNode, type SubmitEvent } from 'react';
-import { Download, Globe2, KeyRound, Languages, Pencil, Plus, Sparkles, Tags, Trash2, Bell } from 'lucide-react';
+import { Download, Globe2, KeyRound, Languages, Pencil, Plus, Smartphone, Sparkles, Tags, Trash2, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/primitives';
 import { ColorPicker, ConfirmDialog, Input, PageHeader, Select, Toggle } from '@/components/ui/forms';
 import { PushSettings } from './PushSettings';
+import { InstallSection } from '@/components/layout/InstallApp';
 import { useTranslations, LOCALES, type Locale } from '@/i18n';
 import { useList } from '@/hooks/useList';
 import { useAction } from '@/hooks/useAction';
@@ -54,6 +55,10 @@ export default function SettingsApp({ locale, settings, email }: { locale: Local
           <Select label={t('settings.timezone')} hint={t('settings.timezoneHint')} value={s.timezone} onChange={(e) => void save({ timezone: e.target.value }, true)} options={zones.map((z) => ({ value: z, label: z }))} />
           <CurrencyField t={t} value={s.currency} onSave={(c) => void save({ currency: c }, true)} />
           <p className="flex items-start gap-2 text-xs text-ink-2"><Globe2 className="mt-0.5 size-3.5 shrink-0" aria-hidden />{t('settings.calendarNote')}</p>
+        </Section>
+
+        <Section icon={<Smartphone className="size-5" />} title={t('install.title')}>
+          <InstallSection locale={locale} />
         </Section>
 
         <Section icon={<Bell className="size-5" />} title={t('settings.sections.notifications')}>

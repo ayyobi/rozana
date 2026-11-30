@@ -41,8 +41,19 @@ function lookup(dict: Dictionary, key: string): unknown {
   }, dict);
 }
 
-/** Crée une fonction de traduction typée pour une langue. */
-export function useTranslations(locale: Locale) {
+type TFn = (key: TranslationKey, params?: Record<string, string | number>) => string;
+const cache = new Map<Locale, TFn>();
+
+/** Fonction de traduction typée pour une langue (même instance à chaque appel : stable pour React). */
+export function useTranslations(locale: Locale): TFn {
+  const hit = cache.get(locale);
+  if (hit) return hit;
+  const t = makeT(locale);
+  cache.set(locale, t);
+  return t;
+}
+
+function makeT(locale: Locale): TFn {
   const dict = dictionaries[locale];
   return function t(key: TranslationKey, params?: Record<string, string | number>): string {
     const raw = lookup(dict, key) ?? lookup(dictionaries[DEFAULT_LOCALE], key);
