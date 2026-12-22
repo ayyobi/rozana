@@ -1,4 +1,4 @@
-# Taskoa — Architecture technique
+# Rozana (روزانه) — Architecture technique
 
 > Design : palette neutre et chaleureuse (lin, sable, terracotta, sauge), motif soleil levant.
 
@@ -32,7 +32,7 @@
 |---|---|---|
 | Framework | **Astro 7** (`output: 'server'`, `@astrojs/node`) | Pages légères rendues serveur, protection des routes côté serveur, API routes pour IA et push. |
 | Interactivité | **React 19** en îlots | Seuls les widgets interactifs chargent du JS. |
-| Styles | **Tailwind CSS 4** + variables CSS | Tokens de la palette Taskoa, variantes `rtl:` natives, propriétés logiques (`ms-`, `ps-`, `start-`). |
+| Styles | **Tailwind CSS 4** + variables CSS | Tokens de la palette Rozana, variantes `rtl:` natives, propriétés logiques (`ms-`, `ps-`, `start-`). |
 | Langage | **TypeScript strict** (+ `noUncheckedIndexedAccess`) | `astro check` sans erreur exigé à chaque phase. |
 | Données | **PocketBase 0.40** (SDK JS 0.29) | Auth, règles d'accès, temps réel, sauvegardes, un seul binaire. |
 | État client | **nanostores** | Minuscule, partagé entre îlots React. |

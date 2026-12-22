@@ -1,4 +1,4 @@
-/** Types des enregistrements PocketBase de Taskoa (voir pb_migrations/1763310000_rozana_schema.js). */
+/** Types des enregistrements PocketBase de Rozana (voir pb_migrations/1763310000_rozana_schema.js). */
 
 export interface BaseRecord {
   id: string;

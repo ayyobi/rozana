@@ -1,5 +1,5 @@
 /**
- * Calculs financiers de Taskoa — fonctions pures, montants en CENTIMES ENTIERS.
+ * Calculs financiers de Rozana — fonctions pures, montants en CENTIMES ENTIERS.
  * Aucune arithmétique flottante sur des montants (seuls les pourcentages affichés
  * sont des nombres décimaux, jamais réinjectés dans un montant).
  */

@@ -8,7 +8,7 @@ if (!existsSync(bin)) {
   console.error(
     `\n✗ PocketBase introuvable : ${bin}\n` +
       '  Télécharge la version 0.40 sur https://github.com/pocketbase/pocketbase/releases\n' +
-      '  et place le fichier à la racine du projet Taskoa.\n',
+      '  et place le fichier à la racine du projet Rozana.\n',
   );
   process.exit(1);
 }

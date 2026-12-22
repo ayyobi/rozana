@@ -25,7 +25,7 @@ AI_MAX_REQUESTS_PER_DAY=50
 1. Crée une clé API sur le site du fournisseur (console.anthropic.com → API Keys, ou platform.openai.com) et ajoute du crédit au compte.
 2. Ouvre le fichier `.env` du site sur le serveur (`nano .env`) et colle la clé après `AI_API_KEY=`. Ne la colle jamais dans une conversation ni dans Git.
 3. Redémarre le site.
-4. Dans Taskoa : Paramètres → Assistant IA → active l'assistant et coche le consentement.
+4. Dans Rozana : Paramètres → Assistant IA → active l'assistant et coche le consentement.
 
 Si quelque chose manque, la page Assistant affiche maintenant la cause exacte : variable manquante, clé refusée, modèle introuvable, crédit épuisé, fournisseur surchargé ou trop lent.
 

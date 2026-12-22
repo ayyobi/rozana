@@ -1,6 +1,6 @@
 # Déploiement (iPhone + ordinateur)
 
-Pour installer Taskoa sur l'iPhone et recevoir les notifications, il faut un serveur accessible en **HTTPS**.
+Pour installer Rozana sur l'iPhone et recevoir les notifications, il faut un serveur accessible en **HTTPS**.
 
 ## Architecture conseillée (un petit VPS)
 
@@ -46,7 +46,7 @@ api.ton-domaine.fr {
 
 - PocketBase : `/_/` → Settings → Backups → active les **sauvegardes automatiques** (par exemple chaque nuit) et, idéalement, un stockage S3 externe.
 - Copie manuelle possible : arrêter PocketBase puis copier le dossier `pb_data/`.
-- **Tester la restauration** avant d'utiliser Taskoa au quotidien : télécharge une sauvegarde, restaure-la sur une copie (`./pocketbase serve --dir=pb_data_test`), vérifie qu'on peut se connecter et voir ses données.
+- **Tester la restauration** avant d'utiliser Rozana au quotidien : télécharge une sauvegarde, restaure-la sur une copie (`./pocketbase serve --dir=pb_data_test`), vérifie qu'on peut se connecter et voir ses données.
 - L'export JSON (Paramètres → Mes données) est un complément, pas une sauvegarde complète.
 
 ## Sécurité — rappel

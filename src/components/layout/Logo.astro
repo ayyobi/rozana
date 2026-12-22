@@ -7,7 +7,7 @@ const { size = 'sm', showFa = true } = Astro.props;
 const big = size === 'lg';
 ---
 
-<a href="/dashboard" class="group inline-flex items-center gap-2.5 rounded-xl" aria-label="Taskoa">
+<a href="/dashboard" class="group inline-flex items-center gap-2.5 rounded-xl" aria-label="Rozana — روزانه">
   <span
     class:list={[
       'grid place-items-center rounded-2xl bg-coral shadow-soft transition-transform duration-200 group-hover:-rotate-6',
@@ -22,6 +22,7 @@ const big = size === 'lg';
     </svg>
   </span>
   <span class="flex flex-col leading-none">
-    <span class:list={['font-display font-semibold text-ink', big ? 'text-3xl' : 'text-xl']} style="font-family: var(--font-display)">Taskoa</span>
+    <span class:list={['font-display font-semibold text-ink', big ? 'text-3xl' : 'text-xl']} style="font-family: var(--font-display)">Rozana</span>
+    {showFa && <span class:list={['text-ink-2', big ? 'text-base mt-1' : 'text-xs mt-0.5']} style="font-family: var(--font-fa)" lang="fa" dir="rtl">روزانه</span>}
   </span>
 </a>

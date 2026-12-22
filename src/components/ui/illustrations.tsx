@@ -1,4 +1,4 @@
-/* Illustrations discrètes, trait fin, dessinées pour Taskoa.
+/* Illustrations discrètes, trait fin, dessinées pour Rozana.
    Elles héritent de `currentColor` et restent décoratives (aria-hidden côté parent). */
 
 const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;

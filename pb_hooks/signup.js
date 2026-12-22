@@ -1,5 +1,5 @@
 /**
- * Mode d'inscription de Taskoa (chargé avec require() par rozana.pb.js :
+ * Mode d'inscription de Rozana (chargé avec require() par rozana.pb.js :
  * dans PocketBase, chaque gestionnaire s'exécute isolé et ne voit pas les fonctions
  * déclarées au niveau du fichier).
  */

@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 /**
- * Taskoa — hooks PocketBase : inscription multi-utilisateurs.
+ * Rozana — hooks PocketBase : inscription multi-utilisateurs.
  *
  * Chaque personne inscrite obtient son propre espace : toutes les données sont
  * rattachées à son compte (champ `owner`) et protégées par les règles d'accès.

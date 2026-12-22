@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Taskoa",
-    "nameFa": "Taskoa",
+    "name": "Rozana",
+    "nameFa": "روزانه",
     "tagline": "Every day, at your own pace."
   },
   "nav": {
@@ -183,7 +183,7 @@
       "standalone": "Opened from the home screen",
       "subscribed": "Active subscription on this device",
       "server": "Server-side VAPID keys",
-      "ios": "On iPhone (iOS 16.4 or later): first add Taskoa to your home screen (Share → “Add to Home Screen”), open it from the icon, then turn on notifications.",
+      "ios": "On iPhone (iOS 16.4 or later): first add Rozana to your home screen (Share → “Add to Home Screen”), open it from the icon, then turn on notifications.",
       "yes": "Yes",
       "no": "No",
       "unknown": "Unknown",
@@ -743,7 +743,7 @@
       "linkExpense": "Create the linked expense",
       "linked": "Linked expense recorded",
       "noDouble": "A transfer only counts in your expenses if you create its linked expense (once).",
-      "onlyTracking": "Tracking only: Taskoa never sends money."
+      "onlyTracking": "Tracking only: Rozana never sends money."
     },
     "reports": {
       "title": "Reports",
@@ -832,7 +832,7 @@
     "conversations": "Conversations",
     "thinking": "Thinking…",
     "you": "You",
-    "assistantName": "Taskoa",
+    "assistantName": "Rozana",
     "proposed": "Suggested actions",
     "create": "Create",
     "reject": "Skip",
@@ -869,12 +869,12 @@
     "transfer": "Planned transfer to {name} · {date}"
   },
   "install": {
-    "title": "Install Taskoa on your home screen",
-    "why": "Optional: Taskoa will open like an app, full screen. Required on iPhone to receive notifications.",
+    "title": "Install Rozana on your home screen",
+    "why": "Optional: Rozana will open like an app, full screen. Required on iPhone to receive notifications.",
     "button": "Install",
     "noThanks": "No thanks",
     "close": "Close",
-    "already": "Taskoa is installed on this device.",
+    "already": "Rozana is installed on this device.",
     "ios1": "In Safari, tap the Share button.",
     "ios2": "Choose “Add to Home Screen”, then “Add”.",
     "manual": "In your browser menu, choose “Install app” or “Add to Home Screen” (if your browser offers it).",

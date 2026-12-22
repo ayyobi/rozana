@@ -1,4 +1,4 @@
-# Taskoa
+# Rozana · روزانه
 
 *Chaque jour, à ton rythme.* — application personnelle de planning, tâches, projets, habitudes et finances (PWA, français / persan / anglais).
 

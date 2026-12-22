@@ -12,7 +12,7 @@ export const POST: APIRoute = async ({ locals }) => {
   if (!rateLimit(`push-test:${locals.user.id}`, 5, 60_000)) return json({ error: 'too_many' }, 429);
   const fr = locals.locale !== 'fa';
   const r = await sendToUser(locals.pb, {
-    title: 'Taskoa',
+    title: 'Rozana',
     body: fr ? 'Les notifications fonctionnent 🌤' : 'اعلان‌ها کار می‌کنند 🌤',
     url: '/parametres',
     tag: 'test',

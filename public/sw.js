@@ -1,4 +1,4 @@
-/* Taskoa — Service Worker
+/* Rozana — Service Worker
  * - met en cache les ressources statiques (stratégie « cache d'abord ») ;
  * - pages : réseau d'abord, copie en cache, page hors ligne en dernier recours ;
  * - notifications push (Web Push / VAPID) et clic sur notification.
@@ -70,9 +70,9 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: 'Taskoa', body: event.data ? event.data.text() : '' };
+    data = { title: 'Rozana', body: event.data ? event.data.text() : '' };
   }
-  const title = data.title || 'Taskoa';
+  const title = data.title || 'Rozana';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || '',
