@@ -24,6 +24,10 @@ const DISMISS_KEY = 'rozana:install-dismissed';
 
 type Platform = 'installed' | 'prompt' | 'ios' | 'manual';
 
+function isMobile(): boolean {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+}
+
 function detect(): Platform {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
   if (standalone) return 'installed';
@@ -65,7 +69,7 @@ function Instructions({ platform, t }: { platform: Platform; t: ReturnType<typeo
         <li className="flex items-center gap-2"><SquarePlus className="size-4 shrink-0" aria-hidden />{t('install.ios2')}</li>
       </ol>
     );
-  return <p className="text-sm">{t('install.manual')}</p>;
+  return <p className="text-sm">{typeof navigator !== 'undefined' && !isMobile() ? t('install.desktop') : t('install.manual')}</p>;
 }
 
 /** Section des paramètres : toujours disponible. */
@@ -95,10 +99,8 @@ export function InstallLink({ locale }: { locale: Locale }) {
   const t = useTranslations(locale);
   const [platform, install] = usePlatform();
   const [open, setOpen] = useState(false);
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => setMobile(/Android|iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1), []);
-  // Rien si déjà installée, ou sur ordinateur sans installation possible.
-  if (!platform || platform === 'installed' || (platform === 'manual' && !mobile)) return null;
+  // Rien seulement si l'app est déjà installée.
+  if (!platform || platform === 'installed') return null;
   return (
     <div className="mt-4 text-center text-sm">
       {platform === 'prompt' ? (
@@ -145,8 +147,8 @@ export default function InstallHint({ locale }: { locale: Locale }) {
       /* stockage indisponible : la carte réapparaîtra simplement */
     }
   };
-  // Pas de carte si déjà installée, si fermée, ou sur ordinateur sans installation possible.
-  if (hidden || !platform || platform === 'installed' || platform === 'manual') return null;
+  // Pas de carte si déjà installée ou si elle a été fermée.
+  if (hidden || !platform || platform === 'installed') return null;
   return (
     <aside aria-label={t('install.title')} className="mb-4 flex animate-fade-up items-start gap-3 rounded-card border border-line/70 bg-surface/90 p-4 shadow-soft">
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-coral" aria-hidden><Download className="size-5" /></span>

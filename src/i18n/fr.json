@@ -878,6 +878,7 @@
     "ios1": "Dans Safari, touche le bouton Partager.",
     "ios2": "Choisis « Sur l’écran d’accueil », puis « Ajouter ».",
     "manual": "Dans le menu de ton navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil » (si ton navigateur le propose).",
-    "link": "Installer l’app sur ton téléphone"
+    "link": "Installer l’app sur ton téléphone",
+    "desktop": "Sur ordinateur : clique sur l’icône d’installation à droite de la barre d’adresse (Chrome, Edge). Pour le téléphone, ouvre ce site dans Safari (iPhone) ou Chrome (Android) et suis les indications."
   }
 }
