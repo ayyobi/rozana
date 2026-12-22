@@ -3,7 +3,7 @@ import { useStore } from '@nanostores/react';
 import { AlertTriangle, CheckCircle2, CloudOff, RefreshCw } from 'lucide-react';
 import { $sync, patchSync } from '@/stores/sync';
 import { flushOutbox, listConflicts, refreshCounts, resolveConflict, type Conflict } from '@/lib/pocketbase/client';
-import { useTranslations, type Locale } from '@/i18n';
+import { baseTag, useTranslations, type Locale } from '@/i18n';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { toast } from '@/stores/toast';
@@ -72,7 +72,7 @@ export default function SyncIndicator({ locale }: { locale: Locale }) {
           {conflicts.map((c) => (
             <li key={c.seq} className="rounded-2xl bg-white/60 p-3">
               <p className="font-medium">{c.title}</p>
-              <p className="mb-2 text-xs text-ink-2">{new Date(c.at).toLocaleString(locale === 'fa' ? 'fa-IR' : 'fr-FR')}</p>
+              <p className="mb-2 text-xs text-ink-2">{new Date(c.at).toLocaleString(baseTag(locale))}</p>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" onClick={async () => { await resolveConflict(c, 'mine'); setConflicts(await listConflicts()); }}>{t('sync.keepMine')}</Button>
                 <Button size="sm" variant="secondary" onClick={async () => { await resolveConflict(c, 'server'); setConflicts(await listConflicts()); }}>{t('sync.keepServer')}</Button>

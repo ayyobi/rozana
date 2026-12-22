@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTranslations, type Locale } from '@/i18n';
+import { baseTag, useTranslations, type Locale } from '@/i18n';
 import { formatCents } from '@/lib/finance/money';
 import { fmtMonth } from '@/lib/utils/format';
 
@@ -134,8 +134,8 @@ function Bars({
 
 /** Revenus vs dépenses par mois (barres groupées). */
 export function IncomeExpenseChart({ data, locale, currency, t }: { data: Array<{ month: string; incomeCents: number; expenseCents: number }>; locale: Locale; currency: string; t: T }) {
-  const short = new Intl.DateTimeFormat(locale === 'fa' ? 'fa-IR-u-ca-gregory' : 'fr-FR', { month: 'short', timeZone: 'UTC' });
-  const compact = new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'fr-FR', { notation: 'compact', maximumFractionDigits: 1 });
+  const short = new Intl.DateTimeFormat(locale === 'fa' ? 'fa-IR-u-ca-gregory' : baseTag(locale), { month: 'short', timeZone: 'UTC' });
+  const compact = new Intl.NumberFormat(baseTag(locale), { notation: 'compact', maximumFractionDigits: 1 });
   return (
     <Bars
       rows={data.map((d) => ({ label: short.format(new Date(`${d.month}-01T12:00:00Z`)), full: fmtMonth(`${d.month}-01`, locale), values: { income: d.incomeCents, expense: d.expenseCents } }))}

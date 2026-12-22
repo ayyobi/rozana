@@ -5,7 +5,9 @@ import LoginForm from '@/components/auth/LoginForm';
 import { Sunrise } from '@/components/ui/illustrations';
 import { useTranslations } from '@/i18n';
 import { getSetupStatus } from '@/lib/pocketbase/server';
+import PbDownNotice from '@/components/auth/PbDownNotice.astro';
 import { Lock } from 'lucide-react';
+import { InstallLink } from '@/components/layout/InstallApp';
 
 if (Astro.locals.user) return Astro.redirect('/dashboard');
 
@@ -35,7 +37,7 @@ const status = await getSetupStatus(Astro.locals.pb);
         <h1 id="login-title" class="text-2xl font-semibold">{t('auth.welcome')}</h1>
         <p class="mt-1 mb-6 text-ink-2">{t('auth.subtitle')}</p>
         {notice && <p role="status" class="mb-4 rounded-2xl bg-apricot-soft px-4 py-3 text-sm font-medium">{notice}</p>}
-        {!status.reachable && <p role="alert" class="mb-4 rounded-2xl bg-danger/10 px-4 py-3 text-sm font-medium text-danger">{t('auth.pbDown')}</p>}
+        {!status.reachable && <PbDownNotice locale={locale} tried={status.tried} />}
         <LoginForm client:load locale={locale} next={params.get('next')} />
         {
           status.reachable && status.signupOpen && (
@@ -50,6 +52,7 @@ const status = await getSetupStatus(Astro.locals.pb);
         <Lock className="size-3.5" aria-hidden="true" />
         {t('auth.private')}
       </p>
+      <InstallLink client:idle locale={locale} />
     </div>
   </main>
   {

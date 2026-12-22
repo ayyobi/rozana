@@ -12,6 +12,14 @@ const DEFAULT_CATEGORIES: Record<Locale, Array<[string, string]>> = {
     ['Rendez-vous', '#C9C2DD'],
     ['Finances', '#B9D3D6'],
   ],
+  en: [
+    ['School', '#E7D29E'],
+    ['Work', '#EAD3BF'],
+    ['Projects', '#D9A47F'],
+    ['Personal', '#C6D3BD'],
+    ['Appointments', '#C9C2DD'],
+    ['Finances', '#B9D3D6'],
+  ],
   fa: [
     ['مدرسه', '#E7D29E'],
     ['کار', '#EAD3BF'],
@@ -35,6 +43,17 @@ const EXPENSE_CATS: Record<Locale, Array<[string, string, boolean, string]>> = {
     ['Famille', '👪', true, '#E3B9A3'],
     ['Autres', '•', false, '#D5CFC6'],
   ],
+  en: [
+    ['Housing', '🏠', true, '#D9A47F'],
+    ['Food', '🥕', true, '#C6D3BD'],
+    ['Transport', '🚌', true, '#B9D3D6'],
+    ['Health', '🩺', true, '#E7D29E'],
+    ['Leisure', '🎨', false, '#C9C2DD'],
+    ['Shopping', '🛍️', false, '#EAD3BF'],
+    ['Subscriptions', '📱', false, '#D7C4B3'],
+    ['Family', '👪', true, '#E3B9A3'],
+    ['Other', '•', false, '#D5CFC6'],
+  ],
   fa: [
     ['مسکن', '🏠', true, '#D9A47F'],
     ['خوراک', '🥕', true, '#C6D3BD'],
@@ -54,12 +73,19 @@ const INCOME_CATS: Record<Locale, Array<[string, string]>> = {
     ['Bourse', '🎓'],
     ['Autres revenus', '✨'],
   ],
+  en: [
+    ['Salary', '💼'],
+    ['Scholarship', '🎓'],
+    ['Other income', '✨'],
+  ],
   fa: [
     ['حقوق', '💼'],
     ['بورسیه', '🎓'],
     ['سایر درآمدها', '✨'],
   ],
 };
+
+const ACCOUNT_NAME: Record<Locale, string> = { fr: 'Compte courant', fa: 'حساب جاری', en: 'Current account' };
 
 /**
  * Garantit que l'utilisatrice a ses réglages et ses données de départ.
@@ -105,7 +131,7 @@ export async function ensureUserSetup(
   );
   batch.collection('finance_accounts').create({
     owner,
-    name: locale === 'fa' ? 'حساب جاری' : 'Compte courant',
+    name: ACCOUNT_NAME[locale],
     type: 'checking',
     currency: 'EUR',
     opening_balance_cents: 0,
@@ -123,7 +149,7 @@ export async function ensureUserSetup(
       await pb.collection('finance_categories').create({ owner, name, icon, essential, color, kind: 'expense', sort: i });
     for (const [i, [name, icon]] of INCOME_CATS[locale].entries())
       await pb.collection('finance_categories').create({ owner, name, icon, kind: 'income', color: '#C6D3BD', sort: i });
-    await pb.collection('finance_accounts').create({ owner, name: locale === 'fa' ? 'حساب جاری' : 'Compte courant', type: 'checking', currency: 'EUR', opening_balance_cents: 0 });
+    await pb.collection('finance_accounts').create({ owner, name: ACCOUNT_NAME[locale], type: 'checking', currency: 'EUR', opening_balance_cents: 0 });
     for (const w of DEFAULT_LAYOUT)
       await pb.collection('dashboard_widgets').create({ owner, widget: w.id, visible: w.visible, order: w.order, size: w.size });
   }

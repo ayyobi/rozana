@@ -7,7 +7,7 @@ export interface BaseRecord {
   updated: string;
 }
 
-export type Locale = 'fr' | 'fa';
+export type Locale = 'fr' | 'fa' | 'en';
 export type Priority = 'low' | 'normal' | 'high' | 'urgent';
 export type TaskStatus = 'todo' | 'in_progress' | 'done' | 'cancelled';
 export type ProjectStatus = 'todo' | 'in_progress' | 'done' | 'archived';

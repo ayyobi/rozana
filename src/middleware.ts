@@ -1,5 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
-import { createServerPb, secureCookies, writeAuthCookie } from '@/lib/pocketbase/server';
+import { createServerPb, ensureServerPbUrl, secureCookies, writeAuthCookie } from '@/lib/pocketbase/server';
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from '@/i18n';
 import { ensureUserSetup } from '@/lib/setup/seed';
 import { DEFAULT_TIMEZONE } from '@/lib/utils/dates';
@@ -20,6 +20,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const cookieLocale = cookies.get(LOCALE_COOKIE)?.value;
   locals.locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
 
+  await ensureServerPbUrl();
   const pb = createServerPb(request.headers.get('cookie'));
   locals.pb = pb;
   locals.user = null;

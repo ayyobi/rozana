@@ -5,7 +5,9 @@ import SignupForm from '@/components/auth/SignupForm';
 import { Sunrise } from '@/components/ui/illustrations';
 import { useTranslations } from '@/i18n';
 import { getSetupStatus } from '@/lib/pocketbase/server';
+import PbDownNotice from '@/components/auth/PbDownNotice.astro';
 import { Lock } from 'lucide-react';
+import { InstallLink } from '@/components/layout/InstallApp';
 
 if (Astro.locals.user) return Astro.redirect('/dashboard');
 
@@ -28,7 +30,7 @@ if (status.reachable && !status.signupOpen) return Astro.redirect('/connexion?cl
         <div class="pointer-events-none absolute -end-8 -top-6 w-32 text-coral-strong/25" aria-hidden="true"><Sunrise /></div>
         <h1 id="signup-title" class="text-2xl font-semibold">{t('auth.signupTitle')}</h1>
         <p class="mt-1 mb-6 text-ink-2">{t('auth.signupSubtitle')}</p>
-        {!status.reachable && <p role="alert" class="mb-4 rounded-2xl bg-danger/10 px-4 py-3 text-sm font-medium text-danger">{t('auth.pbDown')}</p>}
+        {!status.reachable && <PbDownNotice locale={locale} tried={status.tried} />}
         <SignupForm client:load locale={locale} inviteRequired={status.reachable && status.inviteRequired} />
         <p class="mt-5 text-center text-sm">
           <a href="/connexion" class="font-medium text-coral-strong underline-offset-4 hover:underline">{t('auth.haveAccount')}</a>
@@ -39,6 +41,7 @@ if (status.reachable && !status.signupOpen) return Astro.redirect('/connexion?cl
         <Lock className="size-3.5" aria-hidden="true" />
         {t('auth.private')}
       </p>
+      <InstallLink client:idle locale={locale} />
     </div>
   </main>
 </BaseLayout>

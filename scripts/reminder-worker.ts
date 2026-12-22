@@ -42,6 +42,12 @@ const T = {
     weekly: 'Ta semaine', weeklyBody: '{done} tâche(s) terminée(s) la semaine dernière. Belle semaine à toi !', monthly: 'Bilan du mois disponible', monthlyBody: 'Ton bilan financier mensuel t’attend.', overdue: '{n} tâche(s) en retard',
     weeklyFin: 'Bilan hebdomadaire disponible', weeklyFinBody: 'Ton bilan financier de la semaine t’attend.',
   },
+  en: {
+    task: 'Task', event: 'Event', habit: 'Habit', due: 'Payment due', budget: 'Budget', transfer: 'Planned transfer',
+    habitBody: 'It’s time, at your own pace 🌿', budgetWarn: '{pct}% used', budgetOver: 'exceeded', daily: 'Your day', dailyBody: '{tasks} task(s) and {events} event(s) today.',
+    weekly: 'Your week', weeklyBody: '{done} task(s) completed last week. Have a good week!', monthly: 'Monthly report ready', monthlyBody: 'Your monthly finance report is waiting for you.', overdue: '{n} overdue task(s)',
+    weeklyFin: 'Weekly report ready', weeklyFinBody: 'Your weekly finance report is waiting for you.',
+  },
   fa: {
     task: 'کار', event: 'رویداد', habit: 'عادت', due: 'سررسید', budget: 'بودجه', transfer: 'حوالهٔ برنامه‌ریزی‌شده',
     habitBody: 'وقتش است، با ریتم خودت 🌿', budgetWarn: '{pct}٪ مصرف شده', budgetOver: 'فراتر رفته', daily: 'روز تو', dailyBody: '{tasks} کار و {events} رویداد امروز.',
@@ -53,7 +59,7 @@ const fill = (s: string, p: Record<string, string | number>) => s.replace(/\{(\w
 
 async function computeDues(pb: PocketBase, s: UserSettings, now: Date): Promise<Due[]> {
   const tz = s.timezone || 'Europe/Paris';
-  const L = T[s.locale === 'fa' ? 'fa' : 'fr'];
+  const L = T[s.locale === 'fa' || s.locale === 'en' ? s.locale : 'fr'];
   const today = todayIn(tz, now);
   const tomorrow = addDays(today, 1);
   const owner = pb.filter('owner = {:o}', { o: s.owner });

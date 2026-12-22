@@ -46,7 +46,7 @@ export function useTaskActions(locale: Locale, today: string) {
     setPostponing(task);
   }
 
-  const duplicate = (task: Task) => run(() => createRecord('tasks', duplicateData(task, locale === 'fa' ? '(کپی)' : '(copie)')), 'feedback.duplicated');
+  const duplicate = (task: Task) => run(() => createRecord('tasks', duplicateData(task, { fr: '(copie)', fa: '(کپی)', en: '(copy)' }[locale])), 'feedback.duplicated');
 
   const elements = (
     <>

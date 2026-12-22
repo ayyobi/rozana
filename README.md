@@ -1,6 +1,6 @@
 # Rozana · روزانه
 
-*Chaque jour, à ton rythme.* — application personnelle de planning, tâches, projets, habitudes et finances (PWA, français / persan).
+*Chaque jour, à ton rythme.* — application personnelle de planning, tâches, projets, habitudes et finances (PWA, français / persan / anglais).
 
 - État d'avancement : [`docs/PLAN.md`](docs/PLAN.md)
 - Architecture et collections : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

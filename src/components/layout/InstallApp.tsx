@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Share, SquarePlus, X, CheckCircle2 } from 'lucide-react';
+import { Download, Share, SquarePlus, X, CheckCircle2, Smartphone, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useTranslations, type Locale } from '@/i18n';
 
@@ -82,6 +82,44 @@ export function InstallSection({ locale }: { locale: Locale }) {
         <Button className="self-start" icon={<Download className="size-4" aria-hidden />} onClick={() => void install()}>{t('install.button')}</Button>
       ) : (
         <Instructions platform={platform} t={t} />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Lien discret sous les formulaires de connexion et d'inscription : rien ne s'ouvre tout seul,
+ * les explications n'apparaissent que si la personne clique.
+ */
+export function InstallLink({ locale }: { locale: Locale }) {
+  const t = useTranslations(locale);
+  const [platform, install] = usePlatform();
+  const [open, setOpen] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => setMobile(/Android|iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1), []);
+  // Rien si déjà installée, ou sur ordinateur sans installation possible.
+  if (!platform || platform === 'installed' || (platform === 'manual' && !mobile)) return null;
+  return (
+    <div className="mt-4 text-center text-sm">
+      {platform === 'prompt' ? (
+        <button type="button" onClick={() => void install()} className="inline-flex items-center gap-1.5 text-ink-2 underline-offset-4 hover:text-ink hover:underline">
+          <Smartphone className="size-4" aria-hidden />
+          {t('install.link')}
+        </button>
+      ) : (
+        <>
+          <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="inline-flex items-center gap-1.5 text-ink-2 underline-offset-4 hover:text-ink hover:underline">
+            <Smartphone className="size-4" aria-hidden />
+            {t('install.link')}
+            <ChevronDown className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+          </button>
+          {open && (
+            <div className="mx-auto mt-3 max-w-sm rounded-2xl border border-line/70 bg-surface/80 p-4 text-start">
+              <p className="mb-2 text-sm text-ink-2">{t('install.why')}</p>
+              <Instructions platform={platform} t={t} />
+            </div>
+          )}
+        </>
       )}
     </div>
   );

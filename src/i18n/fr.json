@@ -118,7 +118,7 @@
     "emailTaken": "Cette adresse ne peut pas être utilisée.",
     "signupInvalid": "Vérifie les champs du formulaire.",
     "haveAccount": "J’ai déjà un compte",
-    "pbDown": "PocketBase ne répond pas. Lance-le dans un terminal à la racine du projet : npm run pb",
+    "pbDown": "Le serveur de données (PocketBase) ne répond pas. Vérifie qu'il est bien en ligne, puis réessaie dans un instant.",
     "invite": "Code d'invitation",
     "badInvite": "Code d'invitation invalide."
   },
@@ -142,6 +142,7 @@
     "languageHint": "La langue de l'interface. Tes propres textes ne sont jamais traduits.",
     "fr": "Français",
     "fa": "فارسی (Persan / Dari)",
+    "en": "English",
     "timezone": "Fuseau horaire",
     "timezoneHint": "Utilisé pour le planning et les rappels.",
     "saved": "Enregistré",
@@ -871,6 +872,7 @@
     "already": "Rozana est installée sur cet appareil.",
     "ios1": "Dans Safari, touche le bouton Partager.",
     "ios2": "Choisis « Sur l’écran d’accueil », puis « Ajouter ».",
-    "manual": "Dans le menu de ton navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil » (si ton navigateur le propose)."
+    "manual": "Dans le menu de ton navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil » (si ton navigateur le propose).",
+    "link": "Installer l’app sur ton téléphone"
   }
 }

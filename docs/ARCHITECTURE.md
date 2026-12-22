@@ -59,6 +59,7 @@
 - `src/i18n/fr.json` et `fa.json` ; `useTranslations(locale)` est **typé** : une clé inexistante est une erreur TypeScript, et `fa.json` doit avoir la même forme que `fr.json`.
 - `<html lang dir>` réglé côté serveur → pas de flash LTR/RTL.
 - Persan : Vazirmatn, chiffres persans (`-nu-arabext`), icônes directionnelles inversées (`rtl:-scale-x-100`), mises en page en propriétés logiques.
+- Anglais : `src/i18n/en.json` (conventions `en-GB` : jour/mois, semaine du lundi). Les trois dictionnaires ont exactement les mêmes clés (vérifié par TypeScript).
 - Préférence de langue : cookie en phase 1 → `user_settings.locale` en phase 2.
 - Les textes saisis par l'utilisatrice ne sont jamais traduits.
 

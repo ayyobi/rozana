@@ -1,0 +1,26 @@
+---
+import { useTranslations, type Locale } from '@/i18n';
+import type { ProbeResult } from '@/lib/pocketbase/server';
+
+interface Props {
+  locale: Locale;
+  tried: ProbeResult[];
+}
+const { locale, tried } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div role="alert" class="mb-4 rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">
+  <p class="font-medium">{t('auth.pbDown')}</p>
+  {
+    tried.length > 0 && (
+      <ul class="mt-2 space-y-1 text-xs" dir="ltr">
+        {tried.map((r) => (
+          <li class="break-all">
+            <code>{r.url}</code> → {r.reason}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>

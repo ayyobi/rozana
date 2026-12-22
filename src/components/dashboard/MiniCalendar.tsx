@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { addMonths, format } from 'date-fns';
 import { ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
 import { WidgetFrame } from './widgets';
-import { useTranslations, type Locale } from '@/i18n';
+import { baseTag, useTranslations, type Locale } from '@/i18n';
 import { formatDayNumber, formatMonthYear, monthGrid, weekdayInitials } from '@/lib/utils/dates';
 import { cn } from '@/lib/utils/cn';
 
@@ -73,7 +73,7 @@ export function MiniCalendar({
                     <a
                       href={`/planning/jour?date=${key}`}
                       aria-current={c.isToday ? 'date' : undefined}
-                      aria-label={new Intl.DateTimeFormat(locale === 'fa' ? 'fa-IR' : 'fr-FR', { dateStyle: 'full', timeZone: 'UTC' }).format(
+                      aria-label={new Intl.DateTimeFormat(baseTag(locale), { dateStyle: 'full', timeZone: 'UTC' }).format(
                         new Date(Date.UTC(c.date.getFullYear(), c.date.getMonth(), c.date.getDate(), 12)),
                       )}
                       className={cn(

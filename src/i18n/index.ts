@@ -1,15 +1,16 @@
 import fr from './fr.json';
 import fa from './fa.json';
+import en from './en.json';
 
-export const LOCALES = ['fr', 'fa'] as const;
+export const LOCALES = ['fr', 'fa', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';
 export const LOCALE_COOKIE = 'rozana_locale';
 
 export type Dictionary = typeof fr;
 
-// fa.json doit avoir exactement la même forme que fr.json : TypeScript le vérifie ici.
-const dictionaries: Record<Locale, Dictionary> = { fr, fa };
+// fa.json et en.json doivent avoir exactement la même forme que fr.json : TypeScript le vérifie ici.
+const dictionaries: Record<Locale, Dictionary> = { fr, fa, en };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
@@ -22,7 +23,14 @@ export function dirOf(locale: Locale): 'ltr' | 'rtl' {
 /** Tag BCP-47 utilisé par Intl. Le calendrier grégorien est forcé pour l'instant ;
  *  le calendrier solaire persan s'ajoutera via `-u-ca-persian`. */
 export function intlTag(locale: Locale, calendar: 'gregory' | 'persian' = 'gregory'): string {
-  return locale === 'fa' ? `fa-IR-u-ca-${calendar}-nu-arabext` : `fr-FR-u-ca-${calendar}`;
+  if (locale === 'fa') return `fa-IR-u-ca-${calendar}-nu-arabext`;
+  return `${baseTag(locale)}-u-ca-${calendar}`;
+}
+
+/** Tag BCP-47 simple (nombres, dates courtes). L'anglais suit les conventions britanniques
+ *  (jour/mois, semaine commençant le lundi), cohérentes avec le reste de l'application. */
+export function baseTag(locale: Locale): string {
+  return locale === 'fa' ? 'fa-IR' : locale === 'en' ? 'en-GB' : 'fr-FR';
 }
 
 type Join<K, P> = K extends string ? (P extends string ? `${K}.${P}` : never) : never;
