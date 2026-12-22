@@ -34,8 +34,60 @@ export class AiProviderError extends Error {
 
 
 
+function providerName(): 'anthropic' | 'openai' {
+  if (env('AI_PROVIDER')) return env('AI_PROVIDER') === 'openai' ? 'openai' : 'anthropic';
+  // Sans AI_PROVIDER : on déduit le fournisseur de la clé présente.
+  return !env('AI_API_KEY') && !env('ANTHROPIC_API_KEY') && env('OPENAI_API_KEY') ? 'openai' : 'anthropic';
+}
+
+function apiKey(): string | undefined {
+  return env('AI_API_KEY') || (providerName() === 'openai' ? env('OPENAI_API_KEY') : env('ANTHROPIC_API_KEY'));
+}
+
+/** Modèle par défaut côté Anthropic : rapide et économique. OpenAI demande AI_MODEL explicitement. */
+const DEFAULT_ANTHROPIC_MODEL = 'claude-haiku-5-5';
+
+function modelName(): string | undefined {
+  return env('AI_MODEL') || (providerName() === 'anthropic' ? DEFAULT_ANTHROPIC_MODEL : undefined);
+}
+
 export function aiConfigured(): boolean {
-  return !!env('AI_API_KEY') && !!env('AI_MODEL');
+  return !!apiKey() && !!modelName();
+}
+
+/** Ce qui manque dans .env (noms de variables uniquement, jamais de valeur). */
+export function aiMissing(): string[] {
+  const missing: string[] = [];
+  if (!apiKey()) missing.push(providerName() === 'openai' ? 'AI_API_KEY (ou OPENAI_API_KEY)' : 'AI_API_KEY (ou ANTHROPIC_API_KEY)');
+  if (!modelName()) missing.push('AI_MODEL');
+  return missing;
+}
+
+/**
+ * Les API exigent une conversation qui commence par l'utilisatrice et alterne les rôles.
+ * Une question restée sans réponse (erreur précédente) ou un historique tronqué casserait cette règle.
+ */
+export function normalizeMessages(messages: ChatMessage[]): ChatMessage[] {
+  const out: ChatMessage[] = [];
+  for (const m of messages) {
+    const content = m.content.trim();
+    if (!content) continue;
+    const last = out[out.length - 1];
+    if (last && last.role === m.role) last.content += `\n\n${content}`;
+    else out.push({ role: m.role, content });
+  }
+  while (out.length && out[0]!.role !== 'user') out.shift();
+  return out;
+}
+
+/** Classe une erreur du fournisseur en code compréhensible pour l'interface. */
+export function classifyProviderError(err: AiProviderError): 'bad_key' | 'bad_model' | 'no_credit' | 'provider_quota' | 'provider_error' {
+  const msg = err.message.toLowerCase();
+  if (err.status === 401 || err.status === 403) return 'bad_key';
+  if (msg.includes('credit balance') || msg.includes('insufficient_quota') || msg.includes('billing')) return 'no_credit';
+  if (err.status === 404 || msg.includes('model')) return 'bad_model';
+  if (err.status === 429) return 'provider_quota';
+  return 'provider_error';
 }
 
 const anthropic = (key: string, model: string): AiProvider => ({
@@ -69,10 +121,10 @@ const openai = (key: string, model: string): AiProvider => ({
 });
 
 export function getProvider(): AiProvider {
-  const key = env('AI_API_KEY');
-  const model = env('AI_MODEL');
+  const key = apiKey();
+  const model = modelName();
   if (!key || !model) throw new AiNotConfigured();
-  return (env('AI_PROVIDER') || 'anthropic') === 'openai' ? openai(key, model) : anthropic(key, model);
+  return providerName() === 'openai' ? openai(key, model) : anthropic(key, model);
 }
 
 export function maxRequestsPerDay(): number {

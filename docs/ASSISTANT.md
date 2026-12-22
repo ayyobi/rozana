@@ -15,10 +15,19 @@ Dans `.env` :
 
 ```
 AI_PROVIDER=anthropic        # ou openai
-AI_API_KEY=…                 # clé de ton compte fournisseur
-AI_MODEL=…                   # identifiant du modèle choisi
+AI_API_KEY=…                 # clé de ton compte fournisseur (ou ANTHROPIC_API_KEY / OPENAI_API_KEY)
+AI_MODEL=…                   # facultatif avec Anthropic (défaut : claude-haiku-5-5), obligatoire avec OpenAI
 AI_MAX_REQUESTS_PER_DAY=50
 ```
+
+Étapes (sur le VPS) :
+
+1. Crée une clé API sur le site du fournisseur (console.anthropic.com → API Keys, ou platform.openai.com) et ajoute du crédit au compte.
+2. Ouvre le fichier `.env` du site sur le serveur (`nano .env`) et colle la clé après `AI_API_KEY=`. Ne la colle jamais dans une conversation ni dans Git.
+3. Redémarre le site.
+4. Dans Taskoa : Paramètres → Assistant IA → active l'assistant et coche le consentement.
+
+Si quelque chose manque, la page Assistant affiche maintenant la cause exacte : variable manquante, clé refusée, modèle introuvable, crédit épuisé, fournisseur surchargé ou trop lent.
 
 - `anthropic` : API Messages d'Anthropic.
 - `openai` : toute API compatible OpenAI (`AI_BASE_URL` pour changer d'adresse).

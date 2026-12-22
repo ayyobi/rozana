@@ -1,5 +1,5 @@
 /**
- * Rozana — processus serveur des rappels (notifications push).
+ * Taskoa — processus serveur des rappels (notifications push).
  *
  * Tourne en continu à côté de l'application (pm2, systemd, Docker…) et vérifie
  * chaque minute les rappels à envoyer. Il ne dépend PAS du navigateur.

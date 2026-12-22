@@ -4,11 +4,11 @@
 @import '@fontsource-variable/vazirmatn';
 
 /* ───────────────────────────────────────────────
-   Rozana — Design system
+   Taskoa — Design system
    Palette officielle + variantes renforcées (WCAG AA)
    ─────────────────────────────────────────────── */
 :root {
-  /* Palette Rozana — version neutre et chaleureuse (lin, sable, terracotta, sauge).
+  /* Palette Taskoa — version neutre et chaleureuse (lin, sable, terracotta, sauge).
      Les noms historiques (coral, peach…) sont conservés pour ne rien casser. */
   --color-background: #eee7dd; /* lin */
   --color-surface: #fbf8f3; /* crème claire */

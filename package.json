@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Rozana (\u0631\u0648\u0632\u0627\u0646\u0647) \u2014 Chaque jour, \u00e0 ton rythme.",
+  "description": "Taskoa \u2014 Chaque jour, \u00e0 ton rythme.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

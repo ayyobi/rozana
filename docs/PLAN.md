@@ -1,4 +1,4 @@
-# État d'avancement de Rozana
+# État d'avancement de Taskoa
 
 Légende : ✅ fait et testé · 🟡 fait, à tester sur appareil réel · ⏳ à faire
 

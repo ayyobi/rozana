@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Rozana",
-    "nameFa": "روزانه",
+    "name": "Taskoa",
+    "nameFa": "Taskoa",
     "tagline": "Chaque jour, à ton rythme."
   },
   "nav": {
@@ -183,7 +183,7 @@
       "standalone": "Ouverte depuis l'écran d'accueil",
       "subscribed": "Abonnement actif sur cet appareil",
       "server": "Clés VAPID côté serveur",
-      "ios": "Sur iPhone (iOS 16.4 ou plus) : ajoute d'abord Rozana à l'écran d'accueil (Partager → « Sur l'écran d'accueil »), ouvre-la depuis l'icône, puis active les notifications.",
+      "ios": "Sur iPhone (iOS 16.4 ou plus) : ajoute d'abord Taskoa à l'écran d'accueil (Partager → « Sur l'écran d'accueil »), ouvre-la depuis l'icône, puis active les notifications.",
       "yes": "Oui",
       "no": "Non",
       "unknown": "Inconnu",
@@ -743,7 +743,7 @@
       "linkExpense": "Créer la dépense liée",
       "linked": "Dépense liée enregistrée",
       "noDouble": "Un transfert n'est compté dans tes dépenses que si tu crées sa dépense liée (une seule fois).",
-      "onlyTracking": "Suivi uniquement : aucun argent n'est envoyé par Rozana."
+      "onlyTracking": "Suivi uniquement : aucun argent n'est envoyé par Taskoa."
     },
     "reports": {
       "title": "Bilans",
@@ -832,7 +832,7 @@
     "conversations": "Conversations",
     "thinking": "Réflexion…",
     "you": "Toi",
-    "assistantName": "Rozana",
+    "assistantName": "Taskoa",
     "proposed": "Actions proposées",
     "create": "Créer",
     "reject": "Ignorer",
@@ -855,7 +855,12 @@
       "Y a-t-il des conflits horaires cette semaine ?",
       "Propose-moi des économies raisonnables ce mois-ci."
     ],
-    "empty": "Commence par une suggestion ou pose ta propre question."
+    "empty": "Commence par une suggestion ou pose ta propre question.",
+    "missing": "Variables manquantes dans le fichier .env du serveur : {vars}.",
+    "badModel": "Le modèle IA indiqué (AI_MODEL) n’existe pas ou n’est pas accessible avec cette clé.",
+    "noCredit": "Le compte du fournisseur IA n’a plus de crédit. Recharge-le sur son site, puis réessaie.",
+    "providerQuota": "Le fournisseur IA reçoit trop de demandes. Réessaie dans une minute.",
+    "providerTimeout": "Le fournisseur IA a mis trop de temps à répondre. Réessaie."
   },
   "notif": {
     "overdue": "{n} tâche(s) en retard",
@@ -864,12 +869,12 @@
     "transfer": "Transfert prévu à {name} · {date}"
   },
   "install": {
-    "title": "Installer Rozana sur ton écran d’accueil",
-    "why": "Facultatif : Rozana s’ouvrira comme une application, en plein écran. Nécessaire sur iPhone pour recevoir les notifications.",
+    "title": "Installer Taskoa sur ton écran d’accueil",
+    "why": "Facultatif : Taskoa s’ouvrira comme une application, en plein écran. Nécessaire sur iPhone pour recevoir les notifications.",
     "button": "Installer",
     "noThanks": "Non merci",
     "close": "Fermer",
-    "already": "Rozana est installée sur cet appareil.",
+    "already": "Taskoa est installée sur cet appareil.",
     "ios1": "Dans Safari, touche le bouton Partager.",
     "ios2": "Choisis « Sur l’écran d’accueil », puis « Ajouter ».",
     "manual": "Dans le menu de ton navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil » (si ton navigateur le propose).",

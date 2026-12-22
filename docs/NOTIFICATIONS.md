@@ -1,6 +1,6 @@
 # Notifications push
 
-Rozana envoie des rappels même quand l'application est fermée, grâce à :
+Taskoa envoie des rappels même quand l'application est fermée, grâce à :
 
 - un **Service Worker** (`public/sw.js`) qui reçoit les notifications ;
 - des **clés VAPID** qui signent les envois ;
@@ -35,13 +35,13 @@ Chaque rappel n'est envoyé **qu'une fois** (index unique `reminders(owner, dedu
    npm run worker
    ```
    En production, fais-le tourner en permanence (pm2, systemd, service Docker…).
-4. Dans Rozana : **Paramètres → Notifications → Activer les notifications**, puis **Envoyer une notification de test**.
+4. Dans Taskoa : **Paramètres → Notifications → Activer les notifications**, puis **Envoyer une notification de test**.
 
 ## iPhone
 
 - iOS **16.4 ou plus récent**.
 - **HTTPS obligatoire** (sauf `localhost` sur ordinateur).
-- Ajoute Rozana à l'écran d'accueil : Safari → Partager → « Sur l'écran d'accueil ». Ouvre-la **depuis l'icône**.
+- Ajoute Taskoa à l'écran d'accueil : Safari → Partager → « Sur l'écran d'accueil ». Ouvre-la **depuis l'icône**.
 - Active les notifications **depuis l'application installée** (la demande d'autorisation suit un appui sur le bouton, comme l'exige iOS).
 - La page Paramètres affiche un **diagnostic** : HTTPS, Service Worker, Push API, autorisation, mode écran d'accueil, abonnement, clés serveur.
 

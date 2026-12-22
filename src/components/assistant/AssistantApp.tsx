@@ -46,15 +46,19 @@ export default function AssistantApp({ locale }: { locale: Locale }) {
     setInput('');
     try {
       const res = await fetch('/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, ...(conv ? { conversation: conv } : {}) }) });
-      const j = (await res.json()) as { conversation?: string; error?: string };
+      const j = (await res.json()) as { conversation?: string; error?: string; missing?: string[] };
       if (j.conversation && j.conversation !== conv) setConv(j.conversation);
       if (!res.ok) {
         const map: Record<string, string> = {
-          not_configured: t('assistant.notConfigured'),
+          not_configured: j.missing?.length ? `${t('assistant.notConfigured')} ${t('assistant.missing', { vars: j.missing.join(', ') })}` : t('assistant.notConfigured'),
           disabled: t('assistant.disabled'),
           no_consent: t('assistant.noConsent'),
           quota: t('assistant.quota', { n: status?.limit ?? 0 }),
           bad_key: t('assistant.badKey'),
+          bad_model: t('assistant.badModel'),
+          no_credit: t('assistant.noCredit'),
+          provider_quota: t('assistant.providerQuota'),
+          provider_timeout: t('assistant.providerTimeout'),
           too_many: t('auth.tooMany'),
         };
         setError(map[j.error ?? ''] ?? t('assistant.providerError'));

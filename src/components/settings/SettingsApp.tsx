@@ -200,7 +200,7 @@ function DataTools({ t }: { t: ReturnType<typeof useTranslations> }) {
   async function exportAll() {
     setBusy(true);
     try {
-      const out: Record<string, unknown> = { app: 'Rozana', exported_at: new Date().toISOString(), user: pb().authStore.record?.email };
+      const out: Record<string, unknown> = { app: 'Taskoa', exported_at: new Date().toISOString(), user: pb().authStore.record?.email };
       for (const c of EXPORTABLE) out[c] = await listRecords(c, {});
       const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');

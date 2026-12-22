@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
 
-// Rozana est rendue côté serveur (SSR) : la protection des routes,
+// Taskoa est rendue côté serveur (SSR) : la protection des routes,
 // les appels IA et l'envoi des notifications push se font sur le serveur.
 export default defineConfig({
   // URL publique en production (HTTPS) : sert aussi à la protection CSRF d'Astro.

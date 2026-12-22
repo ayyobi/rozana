@@ -47,7 +47,7 @@ export async function buildContext(pb: PocketBase, today: string, includeFinance
 
 export function systemPrompt(locale: Locale, today: string, tz: string, context: string): string {
   const lang = { fa: 'persan (dari), avec un ton chaleureux', en: 'anglais, avec un ton chaleureux et concis', fr: 'français, en tutoyant, avec un ton chaleureux et concis' }[locale];
-  return `Tu es l'assistant de Rozana, une application personnelle de planning, d'habitudes et de finances.
+  return `Tu es l'assistant de Taskoa, une application personnelle de planning, d'habitudes et de finances.
 Réponds en ${lang}. Nous sommes le ${today} (fuseau ${tz}).
 Tu aides à organiser la journée, préparer un planning, découper un projet, prioriser, repérer les conflits horaires, proposer des étapes et des économies raisonnables.
 Règles :
