@@ -22,14 +22,15 @@ if errorlevel 1 (
 )
 
 echo.
-set "VPS=etudiant@rozana.ayyobi.fr"
-set /p "VPS=Adresse SSH du VPS [Entree = %VPS%] : "
+REM Adresse et port SSH du VPS (modifie ici si ca change un jour)
+set "VPS=etudiant@185.157.244.202"
+set "PORT=23044"
 
 echo.
-echo === 2/2 : mise a jour sur le VPS (%VPS%) ===
+echo === 2/2 : mise a jour sur le VPS (%VPS%, port %PORT%) ===
 echo Le mot de passe du VPS va etre demande (rien ne s'affiche quand tu tapes, c'est normal).
 echo.
-ssh -t %VPS% "export NVM_DIR=$HOME/.nvm; . $NVM_DIR/nvm.sh; set -e; cd /var/www/rozana; git pull; npm install; npm run build; mkdir -p /var/www/rozana-pocketbase/pb_migrations /var/www/rozana-pocketbase/pb_hooks; cp pb_migrations/*.js /var/www/rozana-pocketbase/pb_migrations/; cp pb_hooks/*.js /var/www/rozana-pocketbase/pb_hooks/; echo; echo 'Redemarrage (mot de passe sudo du VPS) :'; sudo systemctl restart rozana-pocketbase.service rozana.service; echo; systemctl is-active rozana.service rozana-pocketbase.service"
+ssh -t -p %PORT% %VPS% "export NVM_DIR=$HOME/.nvm; . $NVM_DIR/nvm.sh; set -e; cd /var/www/rozana; git pull; npm install; npm run build; mkdir -p /var/www/rozana-pocketbase/pb_migrations /var/www/rozana-pocketbase/pb_hooks; cp pb_migrations/*.js /var/www/rozana-pocketbase/pb_migrations/; cp pb_hooks/*.js /var/www/rozana-pocketbase/pb_hooks/; echo; echo 'Redemarrage (mot de passe sudo du VPS) :'; sudo systemctl restart rozana-pocketbase.service rozana.service; echo; systemctl is-active rozana.service rozana-pocketbase.service"
 if errorlevel 1 (
   echo.
   echo [ERREUR] La mise a jour sur le VPS s'est arretee. Fais une capture de cette fenetre.
