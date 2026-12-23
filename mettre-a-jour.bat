@@ -7,6 +7,7 @@ REM  Les mots de passe sont tapes par toi dans cette fenetre :
 REM  ils ne sont jamais enregistres dans ce fichier.
 REM ============================================================
 chcp 65001 >nul
+title Rozana - mise a jour
 cd /d "%~dp0"
 
 echo.
@@ -17,7 +18,9 @@ git push
 if errorlevel 1 (
   echo.
   echo [ERREUR] L'envoi sur GitHub a echoue. Lis le message ci-dessus.
-  pause
+  echo.
+  echo La fenetre reste ouverte : tu peux la fermer avec la croix.
+  cmd /k
   exit /b 1
 )
 
@@ -34,10 +37,13 @@ ssh -t -p %PORT% %VPS% "export NVM_DIR=$HOME/.nvm; . $NVM_DIR/nvm.sh; set -e; cd
 if errorlevel 1 (
   echo.
   echo [ERREUR] La mise a jour sur le VPS s'est arretee. Fais une capture de cette fenetre.
-  pause
+  echo.
+  echo La fenetre reste ouverte : tu peux la fermer avec la croix.
+  cmd /k
   exit /b 1
 )
 
 echo.
 echo === Termine ! Ouvre https://rozana.ayyobi.fr en navigation privee. ===
-pause
+echo La fenetre reste ouverte : tu peux la fermer avec la croix.
+cmd /k
