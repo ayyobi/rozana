@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Rozana — mise à jour automatique depuis GitHub (lancée toutes les 2 min par rozana-auto-update.timer).
+# Rozana — mise à jour automatique (lancée toutes les 2 min par rozana-auto-update.timer).
+# Le site est construit par GitHub Actions et publié sur la branche « deploy » : ici on ne fait que
+# récupérer ce résultat, installer les dépendances de production et redémarrer.
 # Ne fait rien si GitHub n'a pas de nouvelle version. Ne touche jamais à .env ni aux données PocketBase.
 set -euo pipefail
 
@@ -23,9 +25,9 @@ if [ ! -d "$APP/.git" ]; then
   as_owner "git init -q && git remote add origin $REPO"
 fi
 
-as_owner "git fetch -q origin main"
+as_owner "git fetch -q origin deploy"
 LOCAL=$(as_owner "git rev-parse -q --verify HEAD || echo none")
-REMOTE=$(as_owner "git rev-parse origin/main")
+REMOTE=$(as_owner "git rev-parse origin/deploy")
 
 [ "$LOCAL" = "$REMOTE" ] && exit 0
 
@@ -34,14 +36,14 @@ if [ -f "$APP/.deploy-paused" ]; then exit 0; fi
 
 # [skip deploy] dans le message du dernier commit : cette version n'est pas mise en ligne.
 # Le prochain commit sans ce mot la mettra en ligne avec tout ce qui précède.
-if as_owner "git log -1 --format=%B origin/main" | grep -qiF '[skip deploy]'; then exit 0; fi
+if as_owner "git log -1 --format=%B origin/deploy" | grep -qiF '[skip deploy]'; then exit 0; fi
 # Une version qui a déjà échoué n'est pas reconstruite en boucle : on attend la suivante.
 [ -f "$FAILED_FILE" ] && [ "$(cat "$FAILED_FILE")" = "$REMOTE" ] && exit 0
 
 echo "Nouvelle version : ${LOCAL:0:7} -> ${REMOTE:0:7} (Node : $NODE_BIN)"
-if ! as_owner "git reset -q --hard origin/main && npm install --no-audit --no-fund && npm run build"; then
+if ! as_owner "git reset -q --hard origin/deploy && npm install --omit=dev --no-audit --no-fund"; then
   echo "$REMOTE" > "$FAILED_FILE"
-  echo "ÉCHEC de la construction de ${REMOTE:0:7} : le site n'est pas redémarré."
+  echo "ÉCHEC de l’installation de ${REMOTE:0:7} : le site n'est pas redémarré."
   exit 1
 fi
 rm -f "$FAILED_FILE"
