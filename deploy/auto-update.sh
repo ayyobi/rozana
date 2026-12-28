@@ -9,7 +9,14 @@ OWNER=etudiant
 REPO=https://github.com/ayyobi/rozana.git
 FAILED_FILE="$APP/.deploy-failed"
 
-NODE_BIN=$(ls -d /home/$OWNER/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -1)
+# Même Node que le site (celui écrit dans rozana.service), sinon la version par défaut de nvm.
+NODE_EXE=$(systemctl cat rozana.service 2>/dev/null | grep -o '/[^ ]*/bin/node' | head -1 || true)
+if [ -n "$NODE_EXE" ] && [ -x "$NODE_EXE" ]; then
+  NODE_BIN=$(dirname "$NODE_EXE")
+else
+  DEFAULT=$(cat /home/$OWNER/.nvm/alias/default 2>/dev/null || echo "")
+  NODE_BIN=$(ls -d /home/$OWNER/.nvm/versions/node/v${DEFAULT#v}*/bin 2>/dev/null | sort -V | tail -1)
+fi
 as_owner() { sudo -u "$OWNER" env PATH="$NODE_BIN:/usr/local/bin:/usr/bin:/bin" HOME="/home/$OWNER" bash -c "cd '$APP' && $1"; }
 
 if [ ! -d "$APP/.git" ]; then
@@ -31,7 +38,7 @@ if as_owner "git log -1 --format=%B origin/main" | grep -qiF '[skip deploy]'; th
 # Une version qui a déjà échoué n'est pas reconstruite en boucle : on attend la suivante.
 [ -f "$FAILED_FILE" ] && [ "$(cat "$FAILED_FILE")" = "$REMOTE" ] && exit 0
 
-echo "Nouvelle version : ${LOCAL:0:7} -> ${REMOTE:0:7}"
+echo "Nouvelle version : ${LOCAL:0:7} -> ${REMOTE:0:7} (Node : $NODE_BIN)"
 if ! as_owner "git reset -q --hard origin/main && npm install --no-audit --no-fund && npm run build"; then
   echo "$REMOTE" > "$FAILED_FILE"
   echo "ÉCHEC de la construction de ${REMOTE:0:7} : le site n'est pas redémarré."
