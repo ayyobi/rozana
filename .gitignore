@@ -5,8 +5,8 @@ dist/
 .env.*
 !.env.example
 pb_data/
-pocketbase
-pocketbase.exe
+/pocketbase
+/pocketbase.exe
 *.log
 .DS_Store
 dist-worker/
