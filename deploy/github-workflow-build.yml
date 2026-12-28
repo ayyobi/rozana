@@ -1,0 +1,55 @@
+# Rozana — construction du site sur GitHub (le processeur du VPS ne peut pas lancer « astro build »).
+# • Automatique à chaque push sur main. Pour NE PAS mettre en ligne : écris [skip ci] dans le message du commit.
+# • Manuelle : onglet Actions → « Construire et publier » → Run workflow.
+# Le résultat est poussé sur la branche « deploy ». Le VPS la récupère tout seul (sous 2 minutes)
+# et redémarre le site. Aucun secret ni accès au VPS n'est nécessaire ici.
+name: Construire et publier
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci || npm install
+
+      - name: Construire le site
+        run: npm run build
+
+      - name: Construire le worker des rappels
+        run: npm run build:worker
+
+      - name: Publier sur la branche deploy
+        env:
+          MESSAGE: ${{ github.event.head_commit.message || 'Publication manuelle' }}
+        run: |
+          mkdir out
+          cp -r dist package.json package-lock.json pb_migrations pb_hooks deploy out/
+          [ -d dist-worker ] && cp -r dist-worker out/ || true
+          cd out
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build de ${GITHUB_SHA::7} : $MESSAGE"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+          echo "Publié sur la branche deploy. Le VPS le mettra en ligne sous 2 minutes."

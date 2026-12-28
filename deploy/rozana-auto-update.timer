@@ -1,0 +1,10 @@
+[Unit]
+Description=Rozana - verifie GitHub toutes les 2 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=rozana-auto-update.service
+
+[Install]
+WantedBy=timers.target

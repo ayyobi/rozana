@@ -1,0 +1,1 @@
+import{i as e}from"./i18n.DkGjqPC0.js";function t(t,n,r){if(!Number.isSafeInteger(t))throw TypeError(`Montant invalide : entier de centimes attendu.`);let i=t<0,a=Math.abs(t),o=`${i?`-`:``}${Math.trunc(a/100)}.${String(a%100).padStart(2,`0`)}`;return new Intl.NumberFormat(e(r),{style:`currency`,currency:n}).format(o)}export{t};

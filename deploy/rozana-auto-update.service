@@ -1,0 +1,8 @@
+[Unit]
+Description=Rozana - mise a jour automatique depuis GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n /run/rozana-auto-update.lock /bin/bash /var/www/rozana/deploy/auto-update.sh

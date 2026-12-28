@@ -1,0 +1,1 @@
+import{t as e}from"./atom.HIphgfyt.js";var t=e([]),n=0;function r(e,r=`success`,a=3500){let o=++n;return t.set([...t.get(),{id:o,kind:r,message:e,duration:a}]),a>0&&setTimeout(()=>i(o),a),o}function i(e){t.set(t.get().filter(t=>t.id!==e))}export{i as n,r,t};
