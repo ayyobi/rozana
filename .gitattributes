@@ -1,0 +1,4 @@
+# Les scripts du serveur doivent garder des fins de ligne Linux.
+*.sh text eol=lf
+deploy/* text eol=lf
+*.bat text eol=crlf
